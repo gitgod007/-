@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.3'
+    id 'io.spring.dependency-management' version '1.1.4'
+    // 注释掉Web3j插件，因为我们已经有生成的合约代码
+    // id "org.web3j" version "4.14.0"
+}
+
+group = 'com.wetech.demo.web3j'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // Web3j
+    implementation 'org.web3j:core:4.14.0'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+}
+
+// 移除web3j插件配置，因为我们已经注释掉了插件
+/*
+web3j {
+    generatedPackageName = 'com.wetech.demo.web3j.contracts.{0}'
+    generatedFilesBaseDir = 'src'
+}
+*/
+
+sourceSets {
+    main {
+        // 注释掉solidity源码设置，因为我们不需要编译solidity文件
+        /*
+        solidity {
+            srcDir "src/main/resources/contracts"
+        }
+        */
+    }
+}
+
+// 添加Spring Boot jar任务
+jar {
+    enabled = false
+    manifest {
+        attributes 'Main-Class': 'com.wetech.demo.web3j.Application'
+    }
+}
+
+// 修复Gradle兼容性问题
+configurations.all {
+    resolutionStrategy {
+        force 'org.junit.jupiter:junit-jupiter:5.10.0'
+    }
+}
